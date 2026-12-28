@@ -333,51 +333,13 @@ class AdvancedCalc : AppCompatActivity() {
         }
 
         ln.setOnClickListener {
-            val number = display.text.toString()
-
-            if(isNumber(number) && number.first() == '-'){
-                Toast.makeText(this, "Error", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-
-            if (containOperatorAndTwoDigits(number)) {
-                val num = calculateExpression(number)
-
-                if (num.toDouble() > 0) {
-                    var newNumber = ln(num.toDouble()).toString()
-                    newNumber = deleteZerosAndTrim(newNumber)
-                    display.text = newNumber
-                }
-            } else if (isNumber(number) && number.first() != '-') {
-                var newNumber = sqrt(number.toDouble()).toString()
-                newNumber = deleteZerosAndTrim(newNumber)
-                display.text = newNumber
-            }
+            display.text = calculateLogarithm(display.text.toString()) { ln(it) }
             updateScreenToLeft()
         }
 
         log.setOnClickListener {
-            val number = display.text.toString()
-
-            if(isNumber(number) && number.first() == '-'){
-                Toast.makeText(this, "Error", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (containOperatorAndTwoDigits(number)) {
-                val num = calculateExpression(number)
-
-                if (num.toDouble() > 0) {
-                    var newNumber = log(num.toDouble(), 10.0).toString()
-                    newNumber = deleteZerosAndTrim(newNumber)
-                    display.text = newNumber
-                }
-            } else if (isNumber(number) && number.first() != '-') {
-                var newNumber = sqrt(number.toDouble()).toString()
-                newNumber = deleteZerosAndTrim(newNumber)
-                display.text = newNumber
-            }
+            display.text = calculateLogarithm(display.text.toString()) { log(it, 10.0) }
+            updateScreenToLeft()
         }
 
         xsquare.setOnClickListener {
@@ -407,6 +369,22 @@ class AdvancedCalc : AppCompatActivity() {
             }
             updateScreenToRight()
         }
+    }
+
+    private fun calculateLogarithm(s: String, logarithm: (Double) -> Double): String {
+        val number = if (containOperatorAndTwoDigits(s)) calculateExpression(s) else s
+
+        if (!isNumber(number)) {
+            return s
+        }
+
+        //Logarithm exists only for positive numbers
+        if (number.toDouble() <= 0) {
+            Toast.makeText(this, "Error", Toast.LENGTH_SHORT).show()
+            return s
+        }
+
+        return deleteZerosAndTrim(logarithm(number.toDouble()).toString())
     }
 
     private fun isNumber(s: String): Boolean {
@@ -525,36 +503,6 @@ class AdvancedCalc : AppCompatActivity() {
 
         return sumStr
     }
-
-    private fun deleteZerosAndTrim(s: String): String {
-        var str = s
-        if (str.length > 1 || str.first() != '0') {
-            while (str.last() == '0') {
-                str = str.substring(0, str.length - 1)
-            }
-        }
-
-        //Delete the dot
-        if (str.last() == '.') {
-            str = str.substring(0, str.length - 1)
-        }
-
-        if (str == "-0") {
-            str = "0"
-        }
-
-        //Cutting to 5 decimal places
-
-        val dotIndex = str.indexOf('.')
-        if (dotIndex != -1 && !str.contains('E')) {
-            if (str.length > dotIndex + 5) {
-                str = str.substring(0, dotIndex + 5)
-            }
-        }
-
-        return str
-    }
-
 
     private fun updateScreenToRight() {
         hsv.post {

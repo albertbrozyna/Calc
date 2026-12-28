@@ -20,9 +20,7 @@ Expressions are calculated from left to right as you type, without operator prec
 
 ## Known issues
 
-- `ln` and `log` of a single number return its square root: `log(100)` gives `10`. They work after an expression, for example `50+50` followed by `log` gives `2`.
-- Very large results lose zeros from the exponent: `100000 * 100000` shows `1.0E1`.
-- Both screens contain their own copy of the calculation code, and there are no unit tests beyond the Android Studio template.
+- Both screens contain their own copy of the expression code. Only the result formatting is shared and has unit tests.
 
 ## Code
 
@@ -30,6 +28,7 @@ Expressions are calculated from left to right as you type, without operator prec
 |---|---|
 | [`SimpleCalc.kt`](app/src/main/java/com/example/test/SimpleCalc.kt) | simple mode |
 | [`AdvancedCalc.kt`](app/src/main/java/com/example/test/AdvancedCalc.kt) | advanced mode |
+| [`ResultFormat.kt`](app/src/main/java/com/example/test/ResultFormat.kt) | result formatting used by both modes |
 | [`MainActivity.kt`](app/src/main/java/com/example/test/MainActivity.kt), [`About.kt`](app/src/main/java/com/example/test/About.kt) | start menu and app information |
 | [`res/layout`](app/src/main/res/layout) | screen layouts |
 

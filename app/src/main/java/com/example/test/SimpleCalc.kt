@@ -318,15 +318,7 @@ class SimpleCalc : AppCompatActivity() {
         }
 
         //Deleting zeros from the end and dot if they are
-        var sumStr = firstNumberDb.toString()
-        if (sumStr.length > 1 || sumStr.first() != '0') {
-            while (sumStr.last() == '0') {
-                sumStr = sumStr.substring(0, sumStr.length - 1)
-            }
-        }
-
-        //Delete the dot
-        sumStr = deleteZerosAndTrim(sumStr)
+        val sumStr = deleteZerosAndTrim(firstNumberDb.toString())
 
         if(sumStr == "Infinity"){
             Toast.makeText(this, "Infinity", Toast.LENGTH_SHORT).show()
@@ -335,35 +327,6 @@ class SimpleCalc : AppCompatActivity() {
         return sumStr
     }
 
-
-    private fun deleteZerosAndTrim(s: String): String {
-        var str = s
-        if (str.length > 1 || str.first() != '0') {
-            while (str.last() == '0') {
-                str = str.substring(0, str.length - 1)
-            }
-        }
-
-        //Delete the dot
-        if (str.last() == '.') {
-            str = str.substring(0, str.length - 1)
-        }
-
-        if (str == "-0") {
-            str = "0"
-        }
-
-        //Cutting to 5 decimal places
-
-        val dotIndex = str.indexOf('.')
-        if (dotIndex != -1 && !str.contains('E')) {
-            if (str.length > dotIndex + 5) {
-                str = str.substring(0, dotIndex + 5)
-            }
-        }
-
-        return str
-    }
 
     private fun updateScreenToRight() {
         hsv.post {
